@@ -1,47 +1,65 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
-    <title>Product List</title>
+    <title>Products</title>
+    <script src="https://cdn.tailwindcss.com"></script>
 </head>
 
-<body>
-    <h2>Add Product</h2>
-    <form action="/add" method="post">
-        Name: <input name="name"><br> Price: <input name="price"><br> Quantity: <input name="quantity"><br>
-        <button>Add</button>
-    </form>
+<body class="p-6">
 
-    <h2>Products</h2>
-    <table border="1">
-        <tr>
-            <th>ID</th>
-            <th>Name</th>
-            <th>Price</th>
-            <th>Quantity</th>
-            <th>Action</th>
+    <h1 class="text-xl font-bold text-center my-5">Product Management</h1>
+    <form action="/add" method="post" class="mb-6 space-x-2 my-5">
+        <input name="name" placeholder="Name" class="border px-2 py-1" required>
+        <input name="price" placeholder="Price" type="number" class="border px-2 py-1" required>
+        <input name="quantity" placeholder="Qty" type="number" class="border px-2 py-1" required>
+        <button class="border px-3 py-1 bg-gray-200">Add</button>
+    </form>
+    <form method="get" action="/" class="mb-4 space-x-2">
+        <input name="name" placeholder="Find by name" value="<%= name || '' %>" class="border px-2 py-1">
+        <button class="border px-3 py-1 bg-gray-200">
+            Search
+        </button>
+        <a href="/" class="border px-3 py-1 bg-gray-100">
+            Reset
+        </a>
+    </form>
+    <table class="border w-full">
+        <tr class="border">
+            <th class="border px-2">ID</th>
+            <th class="border px-2">Name</th>
+            <th class="border px-2">Price</th>
+            <th class="border px-2">Quantity</th>
+            <th class="border px-2">Action</th>
         </tr>
+
         <% products.forEach(p => { %>
             <tr>
-                <td>
+                <td class="border px-2">
                     <%= p.id %>
                 </td>
-                <td>
+                <td class="border px-2">
                     <%= p.name %>
                 </td>
-                <td>
+                <td class="border px-2">
                     <%= p.price %>
                 </td>
-                <td>
+                <td class="border px-2">
                     <%= p.quantity %>
                 </td>
-                <td>
-                    <p>Delete</p>
+                <td class="border px-2">
+                    <form action="/delete/<%= p.id %>" method="post" class="inline">
+                        <button class="border px-2 bg-red-500" onclick="return confirm('Xoa san pham ?')">Delete</button>
+                    </form>
+                    <a href="/edit/<%= p.id %>" class="border px-2 bg-blue-400 ml-1">
+                        Update
+                    </a>
                 </td>
             </tr>
             <% }) %>
     </table>
+
 </body>
 
 </html>
