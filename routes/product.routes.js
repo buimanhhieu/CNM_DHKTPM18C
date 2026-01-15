@@ -27,4 +27,25 @@ router.post('/delete/:id',
         res.redirect('/');
     })
 
+// show edit form
+router.get('/edit/:id', async(req, res) => {
+    const { id } = req.params;
+    const [rows] = await db.query(
+        'SELECT * FROM products WHERE id = ?', [id]
+    );
+    res.render('edit', { product: rows[0] });
+});
+
+// update product
+router.post('/update/:id', async(req, res) => {
+    const { id } = req.params;
+    const { name, price, quantity } = req.body;
+
+    await db.query(
+        'UPDATE products SET name=?, price=?, quantity=? WHERE id=?', [name, price, quantity, id]
+    );
+    res.redirect('/');
+});
+
+
 module.exports = router;
