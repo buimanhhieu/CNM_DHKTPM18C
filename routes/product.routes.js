@@ -4,8 +4,18 @@ const db = require('../db/mysql');
 
 // Home
 router.get('/', async(req, res) => {
-    const [rows] = await db.query('SELECT * FROM products');
-    res.render('products', { products: rows });
+    const { name } = req.query;
+    let sql = 'SELECT * FROM products';
+    let params = [];
+    if (name) {
+        sql += ' WHERE name LIKE ?';
+        params.push(`%${name}%`);
+    }
+    const [rows] = await db.query(sql, params);
+    res.render('products', {
+        products: rows,
+        name: name || ''
+    });
 });
 
 // Add product
