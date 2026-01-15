@@ -18,11 +18,11 @@ router.post('/add', async(req, res) => {
 });
 
 // delete product
-router.delete('delete',
+router.post('/delete/:id',
     async(req, res) => {
-        const { id } = req.body;
+        const { id } = req.params;
         await db.query(
-            'DELETE products where id =?', [id]
+            'DELETE FROM products where id =?', [id]
         );
         res.redirect('/');
     })

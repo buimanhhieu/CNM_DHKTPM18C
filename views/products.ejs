@@ -10,7 +10,7 @@
     <h2>Add Product</h2>
     <form action="/add" method="post">
         Name: <input name="name"><br> Price: <input name="price"><br> Quantity: <input name="quantity"><br>
-        <button>Add</button>
+        <button>submit</button>
     </form>
 
     <h2>Products</h2>
@@ -37,7 +37,9 @@
                     <%= p.quantity %>
                 </td>
                 <td>
-                    <p>Delete</p>
+                    <form action="/delete/<%=p.id%>" method="post">
+                        <button style="background-color: red "><p style="color: white;font-weight: bold;">Delete</p></button>
+                    </form>
                 </td>
             </tr>
             <% }) %>
