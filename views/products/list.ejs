@@ -1,25 +1,62 @@
-<h2>Danh sách sản phẩm</h2>
-<a href="/add"> Thêm sản phẩm</a>
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Danh sách sản phẩm</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+  <div class="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100">
+    <nav class="bg-indigo-600 shadow-lg">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+          <h1 class="text-2xl font-bold text-white">Quản lý sản phẩm</h1>
+        </div>
+      </div>
+    </nav>
 
-<table border="1" cellpadding="10">
-  <tr>
-    <th>Ảnh</th>
-    <th>Tên</th>
-    <th>Giá</th>
-    <th>Số lượng</th>
-    <th>Hành động</th>
-  </tr>
-  <% products.forEach(p => { %>
-    <tr>
-      <td><img src="<%= p.url_image %>" width="80"></td>
-      <td><%= p.name %></td>
-      <td><%= p.price %></td>
-      <td><%= p.quantity %></td>
-      <td>
-        <a href="/edit/<%= p.id %>">Sửa</a> |
-        <a href="/delete/<%= p.id %>">Xoá</a>
-      </td>
-    </tr>
-  <% }) %>
-</table>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="flex justify-between items-center mb-8">
+        <h2 class="text-4xl font-bold text-gray-800">Danh sách sản phẩm</h2>
+        <a href="/add" class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 px-6 rounded-lg shadow-md transition duration-200">
+          ➕ Thêm sản phẩm
+        </a>
+      </div>
+
+      <div class="overflow-x-auto bg-white rounded-lg shadow-lg">
+        <table class="min-w-full divide-y divide-gray-200">
+          <thead class="bg-indigo-600">
+            <tr>
+              <th class="px-6 py-4 text-left text-sm font-semibold text-white">Ảnh</th>
+              <th class="px-6 py-4 text-left text-sm font-semibold text-white">Tên</th>
+              <th class="px-6 py-4 text-left text-sm font-semibold text-white">Giá</th>
+              <th class="px-6 py-4 text-left text-sm font-semibold text-white">Số lượng</th>
+              <th class="px-6 py-4 text-left text-sm font-semibold text-white">Hành động</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-200">
+            <% products.forEach(p => { %>
+              <tr class="hover:bg-gray-50 transition duration-150">
+                <td class="px-6 py-4 whitespace-nowrap">
+                  <img src="<%= p.url_image %>" alt="<%= p.name %>" class="h-20 w-20 object-cover rounded-md shadow">
+                </td>
+                <td class="px-6 py-4 text-gray-700 font-medium"><%= p.name %></td>
+                <td class="px-6 py-4 text-gray-700 font-semibold text-indigo-600"><%= new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(p.price) %></td>
+                <td class="px-6 py-4 text-gray-700">
+                  <span class="inline-block bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-semibold"><%= p.quantity %></span>
+                </td>
+                <td class="px-6 py-4 space-x-2">
+                  <a href="/edit/<%= p.id %>" class="inline-block bg-yellow-500 hover:bg-yellow-600 text-white font-semibold py-2 px-4 rounded-lg transition duration-200">✏️ Sửa</a>
+                  <a href="/delete/<%= p.id %>" class="inline-block bg-red-500 hover:bg-red-600 text-white font-semibold py-2 px-4 rounded-lg transition duration-200" onclick="return confirm('Bạn có chắc chắn muốn xóa?');">🗑️ Xoá</a>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
 
