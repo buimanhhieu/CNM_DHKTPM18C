@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Management</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-8">
+    <div class="max-w-4xl mx-auto bg-white shadow-md rounded-lg p-6">
+        <div class="flex justify-between items-center mb-6">
+            <div class="flex gap-2">
+                <form action="/products" method="GET" class="flex gap-2">
+                    <input type="text" name="name" placeholder="Search by name..." value="<%= typeof searchQuery !== 'undefined' ? searchQuery : '' %>" 
+                        class="shadow appearance-none border rounded py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline focus:border-blue-500">
+                    <button type="submit" class="bg-blue-500 hover:bg-blue-600 text-white font-medium py-2 px-4 rounded transition duration-200">
+                        Search
+                    </button>
+                    <% if (typeof searchQuery !== 'undefined' && searchQuery) { %>
+                        <a href="/products" class="bg-gray-500 hover:bg-gray-600 text-white font-medium py-2 px-4 rounded transition duration-200 flex items-center">
+                            Clear
+                        </a>
+                    <% } %>
+                </form>
+                <a href="/products/new" class="bg-green-500 hover:bg-green-600 text-white font-medium py-2 px-4 rounded transition duration-200">
+                    Add New Product
+                </a>
+            </div>
+        </div>
+
+        <div class="overflow-x-auto">
+            <table class="min-w-full bg-white border border-gray-200">
+                <thead>
+                    <tr class="bg-gray-50 text-gray-600 uppercase text-sm leading-normal">
+                        <th class="py-3 px-6 text-left">ID</th>
+                        <th class="py-3 px-6 text-left">Name</th>
+                        <th class="py-3 px-6 text-left">Price</th>
+                        <th class="py-3 px-6 text-left">Image</th>
+                        <th class="py-3 px-6 text-center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="text-gray-600 text-sm font-light">
+                    <% if (products && products.length > 0) { %>
+                        <% products.forEach(product => { %>
+                            <tr class="border-b border-gray-200 hover:bg-gray-100">
+                                <td class="py-3 px-6 text-left whitespace-nowrap font-medium"><%= product.id %></td>
+                                <td class="py-3 px-6 text-left"><%= product.name %></td>
+                                <td class="py-3 px-6 text-left"><%= product.price %></td>
+                                <td class="py-3 px-6 text-left">
+                                    <% if(product.url_image) { %>
+                                        <div class="relative w-16 h-16">
+                                            <img class="w-full h-full object-cover rounded shadow" src="<%= product.url_image %>" alt="Product Image">
+                                        </div>
+                                    <% } else { %>
+                                        <span class="text-gray-400">No image</span>
+                                    <% } %>
+                                </td>
+                                <td class="py-3 px-6 text-center">
+                                    <div class="flex item-center justify-center gap-2">
+                                        <a href="/products/edit/<%= product.id %>" class="bg-blue-500 hover:bg-blue-600 text-white py-1 px-3 rounded text-xs transition duration-200">
+                                            Edit
+                                        </a>
+                                        <form action="/products/delete/<%= product.id %>" method="POST" onsubmit="return confirm('Are you sure?');" class="inline">
+                                            <button type="submit" class="bg-red-500 hover:bg-red-600 text-white py-1 px-3 rounded text-xs transition duration-200">
+                                                Delete
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        <% }) %>
+                    <% } else { %>
+                        <tr>
+                            <td colspan="5" class="py-6 text-center text-gray-500">
+                                No products found. <a href="/products/new" class="text-blue-500 hover:underline">Create one?</a>
+                            </td>
+                        </tr>
+                    <% } %>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

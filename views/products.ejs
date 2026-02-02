@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= product ? 'Edit Product' : 'New Product' %></title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-4">
+    <div class="bg-white shadow-lg rounded-lg p-8 w-full max-w-md">
+        <h1 class="text-2xl font-bold text-gray-800 mb-6 text-center">
+            <%= product ? 'Edit Product' : 'Create New Product' %>
+        </h1>
+        
+        <% if (product) { %>
+            <form action="/products/update" method="POST" enctype="multipart/form-data" class="space-y-4">
+                <input type="hidden" name="id" value="<%= product.id %>">
+                <div>
+                    <label class="block text-gray-700 text-sm font-bold mb-2">ID (Read-only)</label>
+                    <input type="text" value="<%= product.id %>" disabled class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 bg-gray-100 leading-tight focus:outline-none focus:shadow-outline cursor-not-allowed">
+                </div>
+        <% } else { %>
+            <form action="/products" method="POST" enctype="multipart/form-data" class="space-y-4">
+                <div>
+                    <label for="id" class="block text-gray-700 text-sm font-bold mb-2">Product ID</label>
+                    <input type="text" id="id" name="id" required class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline focus:border-blue-500">
+                </div>
+        <% } %>
+
+            <div>
+                <label for="name" class="block text-gray-700 text-sm font-bold mb-2">Name</label>
+                <input type="text" id="name" name="name" value="<%= product ? product.name : '' %>" required class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline focus:border-blue-500">
+            </div>
+
+            <div>
+                <label for="price" class="block text-gray-700 text-sm font-bold mb-2">Price</label>
+                <input type="number" id="price" name="price" value="<%= product ? product.price : '' %>" required class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline focus:border-blue-500">
+            </div>
+
+            <div>
+                <label for="image" class="block text-gray-700 text-sm font-bold mb-2">Image</label>
+                <% if (product && product.url_image) { %>
+                    <div class="mb-3">
+                        <img src="<%= product.url_image %>" alt="Current Image" class="w-24 h-24 object-cover rounded border border-gray-300">
+                        <input type="hidden" name="old_image" value="<%= product.url_image %>">
+                        <p class="text-xs text-gray-500 mt-1">Change Image (optional):</p>
+                    </div>
+                <% } %>
+                <input type="file" id="image" name="image" accept="image/*" class="block w-full text-sm text-gray-500
+                  file:mr-4 file:py-2 file:px-4
+                  file:rounded-full file:border-0
+                  file:text-sm file:font-semibold
+                  file:bg-blue-50 file:text-blue-700
+                  hover:file:bg-blue-100">
+            </div>
+
+            <div class="flex items-center justify-between pt-4">
+                <a href="/products" class="text-sm text-blue-500 hover:text-blue-800 font-medium">
+                    &larr; Back to List
+                </a>
+                <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-6 rounded focus:outline-none focus:shadow-outline transition duration-200">
+                    <%= product ? 'Update' : 'Create' %>
+                </button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
