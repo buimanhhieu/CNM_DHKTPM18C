@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>
+        <%= title %>
+    </title>
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 p-10 font-sans">
+
+    <div class="max-w-lg mx-auto bg-white p-8 rounded-lg shadow">
+
+        <h1 class="text-2xl font-bold text-center mb-5">
+            <%= title %>
+        </h1>
+
+        <% if (errors && errors.length) { %>
+            <div class="mb-5 p-3 rounded border bg-red-100 border-red-300 text-red-800">
+                <ul class="list-disc pl-5">
+                    <% errors.forEach(e => { %>
+                        <li>
+                            <%= e %>
+                        </li>
+                        <% }) %>
+                </ul>
+            </div>
+            <% } %>
+
+                <form action="<%= action %>" method="POST" enctype="multipart/form-data" class="space-y-4">
+
+                    <% if(product){ %>
+                        <input type="hidden" name="id" value="<%= product.id %>">
+                        <% } %>
+
+                            <!-- Name -->
+                            <div>
+                                <label class="block font-semibold mb-1">Name</label>
+                                <input type="text" name="name" value="<%= product ? product.name : '' %>" required class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-400">
+                            </div>
+
+                            <!-- Price -->
+                            <div>
+                                <label class="block font-semibold mb-1">Price</label>
+                                <input type="number" name="price" value="<%= product ? product.price : '' %>" required min="0" step="0.01" class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-400">
+                            </div>
+
+                            <!-- Quantity -->
+                            <div>
+                                <label class="block font-semibold mb-1">Quantity</label>
+                                <input type="number" name="quantity" value="<%= product ? product.quantity : '' %>" required min="0" class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-400">
+                            </div>
+
+                            <!-- Current Image -->
+                            <% if(product && product.image){ %>
+                                <div>
+                                    <label class="block font-semibold mb-1">Current Image</label>
+                                    <img src="<%= product.image %>" class="w-28 rounded border border-gray-200">
+                                </div>
+                                <% } %>
+
+                                    <!-- Upload -->
+                                    <div>
+                                        <label class="block font-semibold mb-1">Change Image</label>
+                                        <input type="file" name="image" accept="image/*" class="w-full border border-gray-300 rounded px-3 py-2 bg-white">
+                                    </div>
+
+                                    <!-- Submit -->
+                                    <button type="submit" class="w-full bg-green-500 hover:bg-green-600 text-white py-2 rounded font-semibold">
+                <%= button %>
+            </button>
+
+                </form>
+
+                <!-- Back -->
+                <a href="/" class="block text-center mt-5 text-blue-500 hover:underline">
+           ← Back to Product List
+        </a>
+
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Product Detail</title>
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 p-10 font-sans">
+
+    <div class="max-w-3xl mx-auto bg-white p-8 rounded-lg shadow">
+
+        <h1 class="text-2xl font-bold mb-5">
+            <%= product.name %>
+        </h1>
+
+        <div class="grid grid-cols-1 md:grid-cols-[240px_1fr] gap-6">
+
+            <!-- Image -->
+            <div>
+                <% if (product.image) { %>
+                    <img src="<%= product.image %>" alt="<%= product.name %>" class="w-[240px] h-[240px] object-cover rounded-lg border border-gray-200">
+                    <% } else { %>
+                        <div class="w-[240px] h-[240px] flex items-center justify-center 
+                                border border-dashed border-gray-300 rounded-lg text-gray-500">
+                            No image
+                        </div>
+                        <% } %>
+            </div>
+
+            <!-- Info -->
+            <div class="space-y-3">
+
+                <div>
+                    <span class="font-semibold">ID:</span>
+                    <%= product.id %>
+                </div>
+
+                <div>
+                    <span class="font-semibold">Price:</span> $
+                    <%= product.price %>
+                </div>
+
+                <div>
+                    <span class="font-semibold">Quantity:</span>
+                    <%= product.quantity %>
+                </div>
+
+                <!-- Actions -->
+                <div class="mt-5 space-x-2">
+
+                    <a href="/" class="inline-block bg-gray-500 hover:bg-gray-600 text-white px-4 py-2 rounded">
+                        Back
+                    </a>
+
+                    <a href="/edit/<%= product.id %>" class="inline-block bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded">
+                        Edit
+                    </a>
+
+                    <a href="/delete/<%= product.id %>" class="inline-block bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded">
+                        Delete
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

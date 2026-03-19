@@ -1,0 +1,30 @@
+{
+  "name": "buimanhhieu_22003155",
+  "version": "1.0.0",
+  "description": "",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "db:up": "docker compose up -d",
+    "db:down": "docker compose down",
+    "db:init": "node scripts/init-dynamodb.js",
+    "dev": "node app.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.1007.0",
+    "@aws-sdk/client-s3": "^3.1012.0",
+    "@aws-sdk/lib-dynamodb": "^3.1007.0",
+    "body-parser": "^2.2.2",
+    "dotenv": "^17.3.1",
+    "ejs": "^5.0.1",
+    "express": "^5.2.1",
+    "express-session": "^1.18.2",
+    "multer": "^2.1.1",
+    "multer-s3": "^3.0.1",
+    "uuid": "^13.0.0"
+  }
+}
