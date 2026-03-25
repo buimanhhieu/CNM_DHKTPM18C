@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>form-ticket</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+    <div class="max-w-2xl mx-auto p-6 bg-white rounded shadow">
+        <h1 class="font-bold text-3xl text-center mb-5"><%= title %></h1>
+        <form action="<%= action %>" method="POST" enctype="multipart/form-data" class="p-4">
+            <% if(product.id){ %>
+                <input type="hidden" value="<%= product.id %>" name="id">
+            <% } %>
+            <div class="mb-5">
+                <label>Name</label>
+                <input type="text" class="w-full rounded border py-2" name="eventName" value="<%= product.eventName %>" required>
+            </div>
+            <div class="mb-5">
+                <label>Price</label>
+                <input type="number" class="w-full border rounded py-2" min  name="price" value="<%= product.price %>" required>
+            </div>
+            <div class="mb-5">
+                <label>Quantity</label>
+                <input type="number" class="w-full border rounded py-2" name="quantity" value="<%= product.quantity %>" required>
+            </div>
+            <div class="mb-5">
+                <label>Picture</label>
+                <input type="file" class="w-full border rounded py-2" name="image" value="<%= product.image %>" required>
+            </div>
+            <button class="w-full rounded text-white bg-green-500 py-2 mt-4">
+                <%= title %>
+            </button>
+            
+            <a href="/" class="block text-center text-blue-600 mt-4">
+                ← Back to Product List
+            </a>
+        </form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>trang chu</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+    <div class="mx-auto p-6">
+        <div class="flex justify-between p-8">
+            <h1 class="font-bold text-center text-6xl w-full">Ticket list</h1>
+        </div>
+        <div class="flex ">
+            <a href="/add" class="bg-green-500 w-3xl rounded py-2 px-2 mr-4"> Add ticket</a>
+            <form action="/" method="GET">
+                <input type="text" class="px-3 py-2 rounded" name="keyword" placeholder="search event name">
+                <button type="submit" class="bg-blue-400 text-white rounded px-2 py-2">Find</button>
+            </form>
+        </div>
+        <div class="grid grid-cols-3 gap-4 mt-8">
+            <% tickets.forEach(p=> {%>
+                <div class="border rounded bg-white">
+                    <img src="<%= p.image %>" class="w-full h-48 object-cover rounded mb-4">
+                    <h2 class="text-xl font-bold mb-2"><%= p.eventName %></h2>
+                            <p class="mb-1">Price: $<%= p.price %></p>
+                            <p class="mb-4">Quantity: <%= p.quantity %></p>
+                    <div class="flex gap-2">
+                                <a href="/edit/<%= p.id %>" class="bg-blue-600 text-white px-3 py-2 rounded">Edit</a>
+                                <a href="/delete/<%= p.id %>" class="bg-red-600 text-white px-3 py-2 rounded">Delete</a>
+                            </div>
+                </div>
+            <%})%>
+        </div>
+    </div>
+</body>
+</html>
